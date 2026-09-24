@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sarah Jamal — AI Advertising Film Director and Creative Producer">
+  <title>Sarah Jamal — AI Advertising Film Director</title>
+  <style>
+    :root{color-scheme:dark;--green:#56da95;--white:#f8f8f8;--grey:#cacaca}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:#050505;color:var(--white);font:16px/1.5 Arial,Helvetica,sans-serif}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+    .site{width:100%;height:100vh;height:100dvh;min-height:510px;overflow:hidden;position:relative;background:#050505}
+    .film{height:100%;position:relative;isolation:isolate;overflow:hidden}
+    video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#050505}
+    .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.54),rgba(0,0,0,.16) 35%,rgba(0,0,0,.34) 70%,rgba(0,0,0,.74));pointer-events:none}
+    header{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(25px,4vw,65px) clamp(25px,5vw,90px);gap:20px}
+    .name{display:flex;flex-direction:column;color:var(--white);text-decoration:none;font-weight:900;letter-spacing:.035em;line-height:1.1;font-size:clamp(19px,2vw,32px)}
+    .name span{font-size:clamp(11px,1.1vw,16px);font-weight:600;margin-top:7px;color:#d0d0d0}
+    header button{border:0;background:transparent;color:var(--white);letter-spacing:.14em;font-size:clamp(13px,1.5vw,18px);padding:3px 0;font-weight:600}
+    header button:hover{color:var(--green)}
+    .center{position:absolute;top:50%;left:50%;width:min(650px,calc(100% - 120px));transform:translate(-50%,-42%);text-align:center;display:flex;flex-direction:column;align-items:center}
+    .count{display:block;font-size:11px;letter-spacing:.25em;color:#d4d4d4;margin-bottom:13px}
+    h1{font-size:clamp(17px,2.3vw,29px);text-transform:uppercase;letter-spacing:.17em;line-height:1.3;font-weight:650;margin:0 0 9px;text-wrap:balance}
+    .category{margin:0;font-size:11px;letter-spacing:.14em;color:#c9c9c9;text-transform:uppercase}
+    .controls{display:flex;align-items:center;justify-content:center;gap:clamp(25px,6vw,65px);margin-top:35px}
+    .controls button{color:var(--white);background:transparent;border:0}
+    .play{display:grid;place-items:center;width:clamp(80px,8vw,120px);aspect-ratio:1;background:rgba(180,180,180,.4)!important;border:2px solid rgba(240,240,240,.7)!important;border-radius:100%;box-shadow:0 0 0 10px rgba(255,255,255,.055);backdrop-filter:blur(6px);font-size:32px!important;line-height:1;padding-left:5px;transition:transform .2s}
+    .play:hover{transform:scale(1.06)}
+    .seek{display:grid;place-items:center;position:relative;width:50px;height:50px;padding:0}
+    .seek span{font:46px/1 Georgia,serif}.seek small{position:absolute;font-size:12px;font-weight:800;top:18px}
+    .dots{position:absolute;right:clamp(16px,3vw,55px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;align-items:center;z-index:3}
+    .dots button{border:1px solid #7c7c7c;background:rgba(0,0,0,.27);border-radius:50%;width:24px;height:24px;padding:0;display:grid;place-items:center}
+    .dots button:after{content:"";width:4px;height:4px;border:1px solid #aeaeae;border-radius:50%}
+    .dots button.active{background:var(--white);border-color:var(--white);box-shadow:0 0 15px #ddd5}.dots button.active:after{display:none}
+    .bottom{position:absolute;bottom:clamp(25px,4vw,55px);left:clamp(25px,5vw,90px);right:clamp(25px,5vw,90px);display:flex;justify-content:space-between;align-items:end;gap:22px;z-index:3}
+    .identity{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:15px}
+    .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--green)}
+    .bottom-title{font-size:14px;font-weight:750;letter-spacing:.18em}.bottom-sub{font-size:13px;color:#bababa}
+    .sound{background:none;border:0;color:#d5d5d5;font-size:11px;font-weight:650;letter-spacing:.13em;padding:9px 0;white-space:nowrap}
+    .about{position:fixed;inset:0;z-index:20;background:#080808;overflow-y:auto;display:none}.about.open{display:block}
+    .about-inner{max-width:1150px;margin:auto;padding:35px clamp(25px,5vw,85px) 100px}
+    .about-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;font-weight:700;letter-spacing:.15em}
+    .close{width:52px;height:52px;border:1px solid #444;border-radius:50%;color:#fff;background:#1d1d1d;font-size:37px;line-height:1}
+    .about-content{max-width:850px;padding-top:clamp(80px,12vh,150px)}
+    .eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;font-weight:700}
+    .about h2{font-size:clamp(52px,8vw,100px);line-height:.97;letter-spacing:-.06em;font-weight:600;margin:28px 0 65px}
+    .about p{color:var(--grey);font-size:clamp(19px,2.6vw,30px);line-height:1.6;margin:0 0 32px}
+    .divider{height:1px;background:#373737;margin:53px 0 35px}
+    .about h3{font-size:clamp(22px,3vw,34px);line-height:1.25;margin:0 0 18px;font-weight:650}
+    .links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    .links a{color:var(--grey);font-size:clamp(19px,2.6vw,30px);line-height:1.45;text-decoration:none;border-bottom:1px solid #555}
+    .links a:hover{color:var(--green);border-color:var(--green)}
+    @media(max-width:650px){
+      header{padding:26px}.name{font-size:20px;max-width:240px}.name span{font-size:10px;line-height:1.3}
+      header button{font-size:14px}.center{width:calc(100% - 100px);transform:translate(-50%,-40%)}
+      h1{font-size:19px}.category{font-size:10px}.controls{margin-top:41px;gap:24px}.play{width:78px}.seek{width:41px}.seek span{font-size:39px}.seek small{top:16px}
+      .dots{right:19px;gap:12px}.dots button{width:22px;height:22px}.bottom{left:25px;right:25px;bottom:30px}.bottom-title,.bottom-sub{font-size:12px}.sound{font-size:10px}.about-content{padding-top:90px}
+    }
+    @media(max-height:620px){.center{transform:translate(-50%,-38%)}.count{display:none}.controls{margin-top:22px}header{padding-top:18px;padding-bottom:18px}.bottom{bottom:18px}}
+  </style>
+</head>
+<body>
+  <main class="site" id="site">
+    <div class="film">
+      <video id="video" preload="metadata" playsinline muted></video>
+      <div class="shade"></div>
+      <header>
+        <a class="name" href="./">SARAH JAMAL<span>AI ADVERTISING FILM DIRECTOR · CREATIVE PRODUCER</span></a>
+        <button id="aboutButton" type="button">ABOUT</button>
+      </header>
+      <section class="center" aria-live="polite">
+        <div><span class="count" id="count"></span><h1 id="title"></h1><p class="category" id="category"></p></div>
+        <div class="controls">
+          <button class="seek" id="rewind" type="button" aria-label="Rewind ten seconds"><span>↶</span><small>10</small></button>
+          <button class="play" id="play" type="button" aria-label="Play film">▶</button>
+          <button class="seek" id="forward" type="button" aria-label="Forward ten seconds"><span>↷</span><small>10</small></button>
+        </div>
+      </section>
+      <aside class="dots" id="dots" aria-label="Choose a film"></aside>
+      <div class="bottom">
+        <div class="identity"><span class="dot"></span><span class="bottom-title">SARAH JAMAL</span><span class="bottom-sub">Tunis, Tunisia · Working worldwide</span></div>
+        <button class="sound" id="sound" type="button">SOUND OFF</button>
+      </div>
+    </div>
+    <section class="about" id="about" role="dialog" aria-modal="true" aria-label="About Sarah Jamal">
+      <div class="about-inner">
+        <div class="about-top"><span>SARAH JAMAL / ABOUT</span><button class="close" id="close" type="button" aria-label="Close about panel">×</button></div>
+        <div class="about-content">
+          <span class="eyebrow">AI ADVERTISING FILM DIRECTOR · CREATIVE PRODUCER</span>
+          <h2>Stories first.<br>Tools second.</h2>
+          <p>I’m Sarah Jamal, a Libyan AI Advertising Film Director and Creative Producer based in Tunis. I direct cinematic advertising films from the first concept to the final frame.</p>
+          <p>My process brings together concept development, storytelling, art direction, camera language, AI image and video production, editing and post-production. Every project begins with the brand and its message. I then build the visual world, define the atmosphere and direct each sequence as part of one consistent film.</p>
+          <p>My work spans advertising, sport, banking, hospitality, tourism, beauty, food and cultural campaigns. My commercial experience includes an Ooredoo film supporting the Tunisian national football team during the World Cup, featuring a song performed by Balti. I also worked with Coca-Cola Morocco on a fan-zone film for Moroccan football fans during the Arab Cup, and with Ahlibank Doha on a charitable campaign for Ramadan 2025.</p>
+          <p>With a background in English Literature and a diploma in Publicity and Communications, I approach advertising through story, emotion and visual direction.</p>
+          <div class="divider"></div><h3>Selected work</h3>
+          <p>Benghazi International Expo · The View Hotel Rabat · Banque Zitouna Tamwil · Délice Goutta · Ola Prima · Dust Ritual</p>
+          <div class="divider"></div><h3>Available for advertising films, branded content and international creative collaborations.</h3>
+          <p>Based in Tunis. Working worldwide.</p>
+          <div class="divider"></div><h3>Contact</h3>
+          <div class="links">
+            <a href="mailto:Sarrahjammal@gmail.com">Sarrahjammal@gmail.com</a>
+            <a href="tel:+21625946218">+216 25 946 218</a>
+            <a href="https://www.behance.net/sarahjamal11" target="_blank" rel="noreferrer">Behance ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const mediaBase="https://sarah-jamal-portfolio.sarahcreation.chatgpt.site/api/media?slug=";
+    const films=[
+      {slug:"benghazi-expo",title:"Benghazi International Expo",category:"Cinematic Event Teaser",year:"2026"},
+      {slug:"the-view-hotel",title:"The View Hotel Morocco — Rabat",category:"Hospitality Film",year:"2026"},
+      {slug:"nihel-proline",title:"Banque Zitouna",category:"AI Banking Commercial",year:"2026"},
+      {slug:"d-lice-goutta",title:"Délice Goutta",category:"AI Product Commercial",year:"2025"},
+      {slug:"ola-prima",title:"Ola Prima Frappuccino",category:"Product Film",year:"2026"},
+      {slug:"dust-ritual",title:"Dust Ritual",category:"Experimental AI Film Trailer",year:"2024"}
+    ];
+    let active=0,touchStart=null;
+    const video=document.getElementById("video"),title=document.getElementById("title"),category=document.getElementById("category"),count=document.getElementById("count"),dots=document.getElementById("dots"),play=document.getElementById("play"),sound=document.getElementById("sound"),about=document.getElementById("about");
+    films.forEach((film,index)=>{const button=document.createElement("button");button.type="button";button.setAttribute("aria-label","View "+film.title);button.addEventListener("click",()=>select(index));dots.appendChild(button)});
+    function select(index){active=Math.max(0,Math.min(index,films.length-1));const film=films[active];video.pause();video.src=mediaBase+encodeURIComponent(film.slug);video.load();title.textContent=film.title;category.textContent=film.category+" · "+film.year;count.textContent=String(active+1).padStart(2,"0")+" / "+String(films.length).padStart(2,"0");[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===active));play.textContent="▶";play.setAttribute("aria-label","Play film")}
+    async function toggle(){if(video.paused){try{await video.play()}catch{} }else video.pause()}
+    play.addEventListener("click",toggle);video.addEventListener("play",()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Pause film")});video.addEventListener("pause",()=>{play.textContent="▶";play.setAttribute("aria-label","Play film")});
+    document.getElementById("rewind").addEventListener("click",()=>video.currentTime=Math.max(0,video.currentTime-10));document.getElementById("forward").addEventListener("click",()=>video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10));
+    sound.addEventListener("click",()=>{video.muted=!video.muted;sound.textContent=video.muted?"SOUND OFF":"SOUND ON"});
+    document.getElementById("aboutButton").addEventListener("click",()=>{video.pause();about.classList.add("open")});document.getElementById("close").addEventListener("click",()=>about.classList.remove("open"));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")about.classList.remove("open");if(about.classList.contains("open"))return;if(e.key==="ArrowRight"||e.key==="ArrowDown")select(active+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")select(active-1)});
+    document.getElementById("site").addEventListener("touchstart",e=>touchStart=e.touches[0]?.clientY??null,{passive:true});document.getElementById("site").addEventListener("touchend",e=>{if(about.classList.contains("open")||touchStart===null)return;const distance=touchStart-(e.changedTouches[0]?.clientY??touchStart);if(Math.abs(distance)>75)select(active+(distance>0?1:-1));touchStart=null},{passive:true});
+    select(0);
+  </script>
+</body>
+</html>
